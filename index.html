@@ -68,6 +68,10 @@ h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);lett
 .opt:active{transform:scale(.985)}
 .opt.pick{background:var(--g);border-color:var(--g);color:#fff}
 #q-opts.lock{pointer-events:none}
+.opt.was{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.qback{display:flex;align-items:center;justify-content:center;gap:6px;margin:22px auto 0;min-height:44px;padding:8px 18px;border-radius:999px;font-size:16px;font-weight:700;color:var(--g);opacity:.85}
+.qback svg{width:18px;height:18px}
+.qback.off{visibility:hidden}
 /* wait */
 #s-wait{align-items:center;justify-content:center;text-align:center}
 .star{width:54px;height:54px;color:var(--y);animation:tw 1.4s ease-in-out infinite}
@@ -161,6 +165,7 @@ h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);lett
       <button class="opt" data-v="0"></button>
       <button class="opt" data-v="1"></button>
     </div>
+    <button class="qback off" id="q-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>이전 질문</button>
   </div>
 </section>
 
@@ -297,7 +302,7 @@ let qi=0, ans=[];
 function begin(on){
   setSound(on);
   if(on){ sfx('start'); ['tap','reveal'].forEach(k=>load('s_'+k,'/a/s/'+k+'.mp3').catch(()=>{})); }
-  qi=0; ans=[]; show('s-q'); renderQ(); bgm('q');
+  qi=0; ans=[]; show('s-q'); renderQ(); bgm('q'); guardOn();
   if(on) load('b_r','/a/bgm_r.mp3').catch(()=>{});
 }
 $('go-sound').addEventListener('click',()=>begin(true));
@@ -309,13 +314,30 @@ function renderQ(){
   $('q-bar').style.width=((qi+1)*10)+'%'; $('q-n').textContent=(qi+1)+'/10'; $('q-no').textContent='질문 '+(qi+1);
   $('q-text').textContent=q.q;
   const o=$('q-opts'); o.classList.remove('lock');
-  const bs=o.querySelectorAll('.opt'); bs[0].textContent=q.a; bs[1].textContent=q.b; bs.forEach(b=>b.classList.remove('pick'));
+  const bs=o.querySelectorAll('.opt'); bs[0].textContent=q.a; bs[1].textContent=q.b; bs.forEach((b,i)=>{ b.classList.remove('pick'); b.classList.toggle('was',ans[qi]===i); });
+  $('q-back').classList.toggle('off',qi===0);
 }
+function fadeQ(){ const w=document.querySelector('.qwrap'); w.style.animation='none'; w.offsetHeight; w.style.animation='fade .35s ease both'; }
+function prevQ(){ if(qi>0&&!$('q-opts').classList.contains('lock')){ qi--; renderQ(); fadeQ(); } }
+$('q-back').addEventListener('click',prevQ);
+
+/* phone back button / back swipe: go back one step inside the test instead of closing it */
+let guard=false;
+function guardOn(){ if(!guard){ try{ history.pushState({g:1},''); guard=true; }catch(e){} } }
+function onScr(id){ return $(id).classList.contains('on'); }
+window.addEventListener('popstate',()=>{
+  if(!guard) return; guard=false;
+  if($('ov').classList.contains('on')){ $('ov').classList.remove('on'); guardOn(); return; }
+  if(onScr('s-q')&&qi>0){ $('q-opts').classList.remove('lock'); qi--; renderQ(); fadeQ(); guardOn(); return; }
+  if(onScr('s-wait')){ guardOn(); return; }
+  /* first question or result: back to the start screen */
+  stopVoice(); bgm(null); show('s-start');
+});
 $('q-opts').addEventListener('click',e=>{
   const b=e.target.closest('.opt'); if(!b) return;
   const o=$('q-opts'); if(o.classList.contains('lock')) return; o.classList.add('lock');
   b.classList.add('pick'); sfx('tap'); ans[qi]=+b.dataset.v;
-  setTimeout(()=>{ qi++; if(qi<10){renderQ(); const w=document.querySelector('.qwrap'); w.style.animation='none'; w.offsetHeight; w.style.animation='fade .35s ease both';} else wait(); },230);
+  setTimeout(()=>{ if(!onScr('s-q')) return; qi++; if(qi<10){renderQ(); fadeQ();} else wait(); },230);
 });
 
 function judge(){
@@ -329,7 +351,7 @@ function wait(){
   const d=$('s-wait').querySelector('.dots i'); d.style.animation='none'; d.offsetHeight; d.style.animation='';
   if(ac) load('v_'+r.type.id,'/a/v/'+r.type.id+'.mp3').catch(()=>{});
   new Image().src='/a/c/'+r.type.id+'.jpg';
-  setTimeout(()=>result(r),2000);
+  setTimeout(()=>{ if(onScr('s-wait')) result(r); },2000);
 }
 
 let cur=null;
@@ -358,7 +380,7 @@ function result(r){
   show('s-result'); bgm('r'); sfx('reveal');
 }
 $('r-listen').addEventListener('click',()=>cur&&playVoice(cur));
-$('a-again').addEventListener('click',()=>{ stopVoice(); qi=0; ans=[]; show('s-q'); renderQ(); bgm('q'); });
+$('a-again').addEventListener('click',()=>{ stopVoice(); qi=0; ans=[]; show('s-q'); renderQ(); bgm('q'); guardOn(); });
 
 /* ---------- sharing ---------- */
 function glue(s){ /* keep one-syllable words with the next word so lines never end on "한" or "딱" */
