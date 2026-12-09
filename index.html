@@ -171,7 +171,7 @@ h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);lett
 
 <section class="scr" id="s-wait">
   <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.2 2.6 9.4 12 12-9.4 2.6-11.4 5.8-12 12-.6-6.2-2.6-9.4-12-12C9.4 9.4 11.4 6.2 12 0z"/></svg>
-  <p class="wt">안교수가 처방전 쓰는 중…</p>
+  <p class="wt">안담소가 처방전 쓰는 중…</p>
   <div class="dots"><i></i></div>
 </section>
 
@@ -187,8 +187,7 @@ h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);lett
   <div class="rx" id="r-rx">
     <h3>안담소 처방</h3>
     <div id="r-rxt"></div>
-    <div class="sig">처방: 안교수</div>
-    <button class="listen" id="r-listen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>안교수의 처방 듣기</span></button>
+    <button class="listen" id="r-listen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>안담소의 처방 듣기</span></button>
   </div>
   <div class="sec">
     <h3>잘 맞는 유형</h3>
@@ -285,7 +284,7 @@ document.addEventListener('visibilitychange',()=>{ if(!ac) return; if(document.h
 
 /* ---------- voice + line highlight ---------- */
 function stopVoice(){ voTimers.forEach(clearTimeout); voTimers=[]; if(voSrc){try{voSrc.onended=null;voSrc.stop()}catch(e){} voSrc=null} $('r-rx').classList.remove('playing'); setListen(false); duck(false); }
-function setListen(p){ $('r-listen').querySelector('span').textContent=p?'멈추기':'안교수의 처방 듣기'; }
+function setListen(p){ $('r-listen').querySelector('span').textContent=p?'멈추기':'안담소의 처방 듣기'; }
 function playVoice(t){
   if(voSrc){stopVoice();return}
   ctx(); ac.resume();
@@ -353,7 +352,7 @@ function wait(){
   const r=judge(); show('s-wait');
   const d=$('s-wait').querySelector('.dots i'); d.style.animation='none'; d.offsetHeight; d.style.animation='';
   if(ac) load('v_'+r.type.id,'/a/v/'+r.type.id+'.mp3').catch(()=>{});
-  new Image().src='/a/c/'+r.type.id+'.jpg?v=3';
+  new Image().src='/a/c/'+r.type.id+'.jpg?v=4';
   setTimeout(()=>{ if(onScr('s-wait')) result(r); },2000);
 }
 
@@ -421,7 +420,7 @@ $('ov-ext').addEventListener('click',()=>{
 });
 $('a-card').addEventListener('click',()=>openCard());
 async function openCard(){
-  if(!cur) return; const src='/a/c/'+cur.id+'.jpg?v=3';
+  if(!cur) return; const src='/a/c/'+cur.id+'.jpg?v=4';
   $('ov-img').src=src; $('ov-save').href=src; $('ov-save').setAttribute('download','안담소_고민유형_'+cur.id+'.jpg');
   cardFile=null;
   const canFiles=!INAPP&&navigator.canShare&&window.File;
