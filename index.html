@@ -431,7 +431,7 @@ async function openCard(){
   $('ov').classList.add('on');
   if(canFiles){ try{ const b=await (await fetch(src)).blob(); const f=new File([b],'안담소_고민유형_'+cur.id+'.jpg',{type:'image/jpeg'}); if(navigator.canShare({files:[f]})){ cardFile=f; $('ov-share').style.display=''; $('ov-save').style.display='none'; } }catch(e){} }
 }
-$('ov-share').addEventListener('click',async()=>{ if(!cardFile) return; try{ await navigator.share({files:[cardFile]}); }catch(e){} });
+$('ov-share').addEventListener('click',async()=>{ if(!cardFile) return; const u=SITE+'/result/'+cur.id+'/'; try{ await navigator.share({files:[cardFile],text:'나도 해 보기 👉 '+u}); }catch(e){ if(!(e&&e.name==='AbortError')){ try{ await navigator.share({files:[cardFile]}); }catch(e2){} } } });
 $('ov-close').addEventListener('click',()=>$('ov').classList.remove('on'));
 $('ov').addEventListener('click',e=>{ if(e.target.id==='ov') $('ov').classList.remove('on'); });
 
