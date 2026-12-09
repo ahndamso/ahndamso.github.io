@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>나는 어떤 고민러일까? · 안담소 고민 유형 테스트</title>
+<meta name="description" content="안담소 고민 유형 테스트 · 1분이면 돼요">
+<meta name="theme-color" content="#F4EDDD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="안담소">
+<meta property="og:url" content="https://ahndamso.github.io/">
+<meta property="og:title" content="나는 어떤 고민러일까?">
+<meta property="og:description" content="안담소 고민 유형 테스트 · 1분이면 돼요">
+<meta property="og:image" content="https://ahndamso.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/a/icon180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="/a/char.webp">
+<style>
+:root{--g:#39684F;--g2:#2F5843;--b:#6B4730;--c:#F4EDDD;--c2:#EADFC8;--card:#FBF7EE;--y:#F4B731;--ink:#3B2A1E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--c);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+body{min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+#app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh}
+.scr{display:none;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 28px)}
+.scr.on{display:flex;flex-direction:column;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;padding:12px 18px;border-radius:16px;font-weight:700;font-size:17px;line-height:1.35;transition:transform .12s ease,background .2s ease}
+.btn:active{transform:scale(.98)}
+.btn.fill{background:var(--g);color:#fff}
+.btn.line{border:2px solid var(--g);color:var(--g);background:transparent}
+.btn.soft{background:var(--card);color:var(--g);border:1.5px solid rgba(57,104,79,.28)}
+.note{font-size:12.5px;color:rgba(59,42,30,.62);text-align:center;line-height:1.5}
+/* start */
+#s-start,#s-friend{padding-bottom:0;overflow:hidden}
+.top{position:relative;z-index:2;text-align:center}
+.logo{height:30px;display:block;margin:0 auto 14px}
+h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);letter-spacing:-.02em;line-height:1.2}
+.sub{margin:8px 0 18px;font-size:16px;font-weight:600;color:var(--g)}
+.btns{display:grid;gap:10px;margin:0 auto;max-width:330px}
+.top .note{margin-top:12px}
+.hero{position:relative;flex:1;min-height:220px;margin:12px -22px 0}
+.hero img{position:absolute;right:0;bottom:0;height:100%;max-height:200vw;width:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 13%);mask-image:linear-gradient(to right,transparent 0,#000 13%);user-select:none;-webkit-user-drag:none;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--card);border:1.5px solid rgba(57,104,79,.25);font-weight:700;color:var(--b);font-size:16px;margin-bottom:14px}
+.chip img{width:26px;height:26px}
+/* bar */
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.bar .logo{height:22px;margin:0}
+.bar .sp{flex:1}
+.mute{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--g)}
+.mute svg{width:22px;height:22px}
+/* question */
+.prog{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+.track{flex:1;height:8px;border-radius:99px;background:var(--c2);overflow:hidden}
+.track i{display:block;height:100%;width:10%;background:var(--g);border-radius:99px;transition:width .35s ease}
+.pn{font-weight:700;font-size:14px;color:var(--g);min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.qwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0 40px}
+.qn{font-weight:800;color:var(--y);font-size:15px;text-align:center;letter-spacing:.06em;margin-bottom:10px}
+.qt{font-size:clamp(22px,6.4vw,27px);font-weight:800;color:var(--b);text-align:center;line-height:1.4;margin:0 0 34px;min-height:2.8em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;padding:16px 20px;border-radius:18px;background:var(--card);border:2px solid rgba(57,104,79,.22);font-size:18px;font-weight:700;line-height:1.4;color:var(--ink);transition:background .18s ease,border-color .18s ease,transform .12s ease;text-wrap:balance}
+.opt:active{transform:scale(.985)}
+.opt.pick{background:var(--g);border-color:var(--g);color:#fff}
+#q-opts.lock{pointer-events:none}
+/* wait */
+#s-wait{align-items:center;justify-content:center;text-align:center}
+.star{width:54px;height:54px;color:var(--y);animation:tw 1.4s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.82) rotate(0);opacity:.6}50%{transform:scale(1.08) rotate(45deg);opacity:1}}
+.wt{margin-top:20px;font-size:19px;font-weight:700;color:var(--b)}
+.dots{margin-top:16px;width:160px;height:4px;border-radius:9px;background:var(--c2);overflow:hidden}
+.dots i{display:block;height:100%;background:var(--g);width:0;animation:fill 2s linear forwards}
+@keyframes fill{to{width:100%}}
+/* result */
+#s-result{padding-top:calc(env(safe-area-inset-top) + 14px)}
+.rhead{text-align:center;padding:14px 0 6px}
+.lab{font-size:13px;font-weight:700;color:rgba(59,42,30,.55);letter-spacing:.04em}
+.remo{width:84px;height:84px;margin:10px auto 6px;display:block}
+.rname{margin:0;font-size:clamp(26px,7.6vw,32px);font-weight:800;color:var(--b);letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.rline{margin:10px auto 0;max-width:330px;font-size:16px;font-weight:600;color:rgba(59,42,30,.78);line-height:1.5;text-wrap:balance}
+.sec{margin-top:22px;background:var(--card);border-radius:20px;padding:18px 18px;border:1.5px solid rgba(57,104,79,.14)}
+.sec h3{margin:0 0 12px;font-size:14px;font-weight:800;color:var(--g);text-align:center;letter-spacing:.02em}
+.ax{margin:12px 0}
+.ax .t{display:flex;justify-content:center;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.ax .t b{color:var(--g)} .ax .t em{font-style:normal;color:#B5793F}
+.ax .t span{margin:0 8px;color:rgba(59,42,30,.4)}
+.ax .tr{display:flex;height:10px;border-radius:9px;background:var(--c2);overflow:hidden}
+.ax .tr i{display:block;height:100%;background:var(--g);transition:width .8s ease}
+.ax .tr u{display:block;height:100%;background:#D7A869;margin-left:auto;transition:width .8s ease}
+.rx{border-radius:20px;background:var(--g);color:#fff;padding:22px 20px 18px;margin-top:22px;text-align:center}
+.rx h3{margin:0 0 12px;font-size:14px;font-weight:800;color:var(--y);letter-spacing:.04em}
+.rxl{display:block;font-size:18px;font-weight:700;line-height:1.55;transition:opacity .45s ease;text-wrap:balance}
+.rxl+.rxl{margin-top:4px}
+.rx.playing .rxl{opacity:.32}
+.rx.playing .rxl.lit{opacity:1}
+.sig{margin-top:12px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.72)}
+.listen{margin:16px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--g);font-weight:800;font-size:16px}
+.listen svg{width:18px;height:18px}
+.mini{display:flex;align-items:center;gap:14px;text-align:left}
+.mini img{width:46px;height:46px;flex:none}
+.mini b{display:block;font-size:16.5px;color:var(--b);font-weight:800}
+.mini span{display:block;font-size:14px;color:rgba(59,42,30,.7);margin-top:3px;line-height:1.45}
+.pick10{text-align:center;font-size:17px;font-weight:700;color:var(--b)}
+.acts{display:grid;gap:10px;margin-top:24px}
+.foot{margin-top:26px;text-align:center}
+.foot p{margin:4px 0}
+.foot a{color:var(--g);font-weight:700}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:20;background:rgba(30,26,20,.82);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 16px)}
+#ov.on{display:flex;animation:fade .3s ease}
+#ov img{max-height:64vh;max-height:64dvh;max-width:100%;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);-webkit-touch-callout:default;user-select:auto}
+#ov .hint{color:#fff;font-weight:700;font-size:16px;margin:16px 0 12px;text-align:center}
+#ov .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px}
+#ov .row .btn{min-height:50px;font-size:16px}
+#ov .x{color:#fff;border-color:rgba(255,255,255,.6)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%) translateY(20px);background:rgba(43,34,26,.92);color:#fff;padding:12px 18px;border-radius:14px;font-size:14.5px;font-weight:600;opacity:0;transition:all .3s ease;z-index:30;max-width:88vw;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="scr on" id="s-start">
+  <div class="top">
+    <img class="logo" src="/a/logo.webp" alt="안담소">
+    <h1>나는 어떤 고민러일까?</h1>
+    <p class="sub">1분이면 돼요</p>
+    <div class="btns">
+      <button class="btn fill" id="go-sound">소리 켜고 시작</button>
+      <button class="btn line" id="go-quiet">조용히 시작</button>
+    </div>
+    <p class="note">재미로 보는 테스트예요. 심리 진단이 아니에요.</p>
+  </div>
+  <div class="hero"><img src="/a/char.webp" alt="" width="760" height="1013"></div>
+</section>
+
+<section class="scr" id="s-friend">
+  <div class="top">
+    <img class="logo" src="/a/logo.webp" alt="안담소">
+    <div class="chip" id="f-chip"></div>
+    <h1>당신의 고민 유형은?</h1>
+    <p class="sub">1분 테스트</p>
+    <div class="btns"><button class="btn fill" id="f-go">나도 해 보기</button></div>
+    <p class="note">재미로 보는 테스트예요. 심리 진단이 아니에요.</p>
+  </div>
+  <div class="hero"><img src="/a/char.webp" alt="" width="760" height="1013"></div>
+</section>
+
+<section class="scr" id="s-q">
+  <div class="bar"><img class="logo" src="/a/logo.webp" alt="안담소"><span class="sp"></span><button class="mute" id="mute1" aria-label="소리"></button></div>
+  <div class="prog"><div class="track"><i id="q-bar"></i></div><span class="pn" id="q-n">1/10</span></div>
+  <div class="qwrap">
+    <div class="qn" id="q-no">질문 1</div>
+    <p class="qt" id="q-text"></p>
+    <div class="opts" id="q-opts">
+      <button class="opt" data-v="0"></button>
+      <button class="opt" data-v="1"></button>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="s-wait">
+  <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.2 2.6 9.4 12 12-9.4 2.6-11.4 5.8-12 12-.6-6.2-2.6-9.4-12-12C9.4 9.4 11.4 6.2 12 0z"/></svg>
+  <p class="wt">안교수가 처방전 쓰는 중…</p>
+  <div class="dots"><i></i></div>
+</section>
+
+<section class="scr" id="s-result">
+  <div class="bar"><img class="logo" src="/a/logo.webp" alt="안담소"><span class="sp"></span><button class="mute" id="mute2" aria-label="소리"></button></div>
+  <div class="rhead">
+    <div class="lab">나의 고민 유형</div>
+    <img class="remo" id="r-emo" alt="">
+    <h2 class="rname" id="r-name"></h2>
+    <p class="rline" id="r-line"></p>
+  </div>
+  <div class="sec" id="r-axes"></div>
+  <div class="rx" id="r-rx">
+    <h3>안담소 처방</h3>
+    <div id="r-rxt"></div>
+    <div class="sig">처방: 안교수</div>
+    <button class="listen" id="r-listen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>안교수의 처방 듣기</span></button>
+  </div>
+  <div class="sec">
+    <h3>잘 맞는 유형</h3>
+    <div class="mini" id="r-match"></div>
+  </div>
+  <div class="sec">
+    <h3>내가 고른 인생 레시피</h3>
+    <div class="pick10" id="r-10"></div>
+  </div>
+  <div class="acts">
+    <button class="btn fill" id="a-card">결과 카드 저장·공유</button>
+    <button class="btn fill" id="a-send">친구에게 보내기</button>
+    <a class="btn soft" id="a-post" href="https://forms.gle/mLhmjbWHHLAoBw3t8" target="_blank" rel="noopener">진짜 고민은 우체통에</a>
+    <a class="btn soft" id="a-sub" href="https://www.youtube.com/@%EC%95%88%EB%8B%B4%EC%86%8C?sub_confirmation=1" target="_blank" rel="noopener">안담소 구독하기</a>
+    <button class="btn line" id="a-again">다시 하기</button>
+  </div>
+  <div class="foot">
+    <p class="note">재미로 보는 테스트예요. 심리 진단이 아니에요.</p>
+    <p class="note">지금 많이 힘들다면 <a href="tel:109">자살예방상담전화 109(24시간)</a></p>
+  </div>
+</section>
+
+</div>
+
+<div id="ov" role="dialog" aria-modal="true">
+  <img id="ov-img" alt="결과 카드">
+  <p class="hint" id="ov-hint">사진을 길게 눌러 저장하세요</p>
+  <div class="row" id="ov-row">
+    <button class="btn fill" id="ov-share">사진 공유하기</button>
+    <a class="btn fill" id="ov-save" download>사진 저장하기</a>
+    <button class="btn line x" id="ov-close">닫기</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const D={"site": "https://ahndamso.github.io", "host": "ahndamso.github.io", "axes": [["혼자", "같이"], ["생각", "몸"], ["버티기", "바꾸기"]], "questions": [{"q": "퇴근길, 오늘 진짜 최악이었다. 제일 먼저 하는 건?", "a": "이어폰 끼고 아무 말 안 하기", "b": "단톡방에 \"아 오늘 미쳤다\" 투척", "axis": 0}, {"q": "새벽 2시, 걱정 때문에 잠이 안 온다", "a": "천장 보며 시나리오 100개 돌리기", "b": "벌떡 일어나 냉장고 정리부터", "axis": 1}, {"q": "월급 빼고 다 싫은 회사, 나라면?", "a": "그래도 1년은 채운다", "b": "이직 사이트부터 연다", "axis": 2}, {"q": "고민이 생겼을 때 내 폰 메모장은?", "a": "아무도 못 보는 일기장", "b": "친구한테 보낼 장문 카톡 초안", "axis": 0}, {"q": "중요한 결정 앞에서 나는?", "a": "장단점 표부터 만든다", "b": "일단 해 보고 생각한다", "axis": 1}, {"q": "10년 다닌 단골 미용실, 이번에 머리가 망했다", "a": "그래도 다음에 또 간다", "b": "새 미용실을 검색한다", "axis": 2}, {"q": "친구가 \"요즘 괜찮아?\" 하고 물으면", "a": "\"응 괜찮지~\" 자동 응답", "b": "\"사실은…\" 하고 30분 통화", "axis": 0}, {"q": "머리가 복잡할 때 제일 효과 있는 건?", "a": "노트에 다 적어 보기", "b": "땀 흘리기(운동·청소)", "axis": 1}, {"q": "넘어졌다. 그다음 내 반응은?", "a": "버티면서 다시 일어날 타이밍을 본다", "b": "넘어진 김에 방향을 틀어 본다", "axis": 2}, {"q": "인생 레시피, 딱 하나만 고른다면?", "a": "🍜 라면처럼 빠르고 화끈하게", "b": "🍲 곰탕처럼 오래 푹 끓여서", "axis": -1}], "types": [{"id": 1, "axes": "혼자·생각·버티기", "emoji": "🌙", "ecode": "1f319", "name": "새벽 3시 천장 감상러", "line": "걱정을 혼자 밤새 굴리며 버틴다", "rx": "생각만으로는 답이 나오지 않습니다. 종이에 딱 세 줄만 적고 잠을 청해 보세요.", "match": 8, "bg": "#2E3A55", "fg": "#F4EDDD", "t": [3.92, 6.64]}, {"id": 2, "axes": "혼자·생각·바꾸기", "emoji": "📝", "ecode": "1f4dd", "name": "메모장 기획자", "line": "계획은 완벽한데 실행 버튼만 안 눌린다", "rx": "계획 열 개보다 실천 가능한 하나가 중요해요. 가장 실천하기 쉬운 것부터 도전해 보세요.", "match": 7, "bg": "#F1DE9E", "fg": "#3B2A1E", "t": [2.8, 6.4]}, {"id": 3, "axes": "혼자·몸·버티기", "emoji": "🪨", "ecode": "1faa8", "name": "묵언 수행 달인", "line": "힘들다는 말 없이 다 해내다 어느 날 방전", "rx": "버티는 것도 재능 맞습니다. 그래도 신뢰하는 딱 한 분께 이야기해 보세요.", "match": 6, "bg": "#7A8877", "fg": "#F8F3E7", "t": [3.04, 5.28]}, {"id": 4, "axes": "혼자·몸·바꾸기", "emoji": "🧳", "ecode": "1f9f3", "name": "조용히 짐 싸는 탈출러", "line": "아무 말 없이 어느 날 판을 바꿔 버린다", "rx": "결단력 최고! 떠나기 전에 한 번만 말해 봐요. 탈출은 지능순이라지만, 인사는 예의순이니까요.", "match": 5, "bg": "#C4704C", "fg": "#FFF6EA", "t": [3.36, 4.8, 7.04]}, {"id": 5, "axes": "같이·생각·버티기", "emoji": "📺", "ecode": "1f4fa", "name": "단톡방 고민 연재러", "line": "같은 고민을 시즌제로 연재 중. 친구들은 다음 화를 기다린다", "rx": "말로 풀리는 건 맞아요. 그래도 이번엔 고민의 원인을 직접 끊어 내 보세요.", "match": 4, "bg": "#4C6A8A", "fg": "#F7F2E6", "t": [3.44, 5.2]}, {"id": 6, "axes": "같이·생각·바꾸기", "emoji": "🪶", "ecode": "1fab6", "name": "훨훨 날아가는 팔랑귀", "line": "100명한테 묻고, 결정은 101번째 사람이 한다", "rx": "남의 의견은 참고만! 결정은 내가! 마지막 질문은 나 자신에게 던져 봐요.", "match": 3, "bg": "#EBCBC2", "fg": "#4A2E2B", "t": [3.44, 5.12, 6.64]}, {"id": 7, "axes": "같이·몸·버티기", "emoji": "🎭", "ecode": "1f3ad", "name": "슬랩스틱 코미디언", "line": "힘든 티 대신 웃음으로 버틴다. 주변은 아무도 모른다", "rx": "남들을 웃게 만드는 사람도 울 데가 필요해요. 안담소 우체통은 늘 열려 있습니다.", "match": 2, "bg": "#A3463E", "fg": "#FFF3E6", "t": [3.12, 6.56]}, {"id": 8, "axes": "같이·몸·바꾸기", "emoji": "🏃", "ecode": "1f3c3", "name": "일단 저지르는 직진러", "line": "말하고 바로 실행. 넘어져도 제일 빨리 일어난다", "rx": "넘어져도 일어나는 건 당신이 제일 잘해요. 그래도 가끔은 무릎 상태를 확인해 보세요.", "match": 1, "bg": "#39684F", "fg": "#F4EDDD", "t": [3.6, 6.8]}]};
+const $=id=>document.getElementById(id);
+const SITE=D.site, T=D.types, Q=D.questions;
+const UA=navigator.userAgent||'';
+const INAPP=/KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER|DaumApps|everytimeApp/i.test(UA);
+
+/* ---------- screens ---------- */
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
+
+/* ---------- sound ---------- */
+let soundOn=false, ac=null, master=null, bgGain=null, sfxGain=null, voGain=null;
+const buf={}, LOOP={q:156.9785,r:44.3269};
+let bgCur=null, bgWant=null, voSrc=null, voTimers=[];
+function ctx(){
+  if(ac) return ac;
+  const C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
+  ac=new C(); master=ac.createGain(); master.connect(ac.destination);
+  bgGain=ac.createGain(); bgGain.gain.value=.42; bgGain.connect(master);
+  sfxGain=ac.createGain(); sfxGain.gain.value=.32; sfxGain.connect(master);
+  voGain=ac.createGain(); voGain.gain.value=1; voGain.connect(master);
+  return ac;
+}
+function load(k,url){
+  if(!buf[k]) buf[k]=fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>ac.decodeAudioData(a,ok,no)));
+  return buf[k];
+}
+function sfx(k){ if(!soundOn||!ac) return; load('s_'+k,'/a/s/'+k+'.mp3').then(b=>{const s=ac.createBufferSource();s.buffer=b;s.connect(sfxGain);s.start()}).catch(()=>{}); }
+function bgm(k){
+  if(!ac) return; if(bgWant===k&&bgCur) return; bgWant=k; stopBgm(.9);
+  if(!soundOn||!k) return;
+  load('b_'+k,'/a/bgm_'+k+'.mp3').then(b=>{
+    if(bgWant!==k||!soundOn) return;
+    const d=b.getChannelData(0); let p=0; const cap=Math.max(0,b.duration-LOOP[k]-2)+.004;
+    while(p<b.sampleRate*cap&&Math.abs(d[p])<2e-4) p++;
+    const ls=p/b.sampleRate, s=ac.createBufferSource(), g=ac.createGain(), n=ac.currentTime;
+    s.buffer=b; s.loop=true; s.loopStart=ls; s.loopEnd=Math.min(b.duration,ls+LOOP[k]);
+    g.gain.setValueAtTime(.0001,n); g.gain.exponentialRampToValueAtTime(1,n+1.6);
+    s.connect(g); g.connect(bgGain); s.start(n,ls); bgCur={s,g};
+  }).catch(()=>{});
+}
+function stopBgm(f){ if(!bgCur) return; const {s,g}=bgCur; bgCur=null; const n=ac.currentTime;
+  try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),n);g.gain.exponentialRampToValueAtTime(.0001,n+f);s.stop(n+f+.05)}catch(e){} }
+function duck(on){ if(!bgGain) return; const n=ac.currentTime; bgGain.gain.cancelScheduledValues(n); bgGain.gain.setTargetAtTime(on?.1:.42,n,.18); }
+function setSound(on){
+  soundOn=on; if(on){ctx(); ac&&ac.resume();}
+  if(ac){ if(!on){stopBgm(.4); stopVoice();} else { const cur=$('s-result').classList.contains('on')?'r':($('s-q').classList.contains('on')?'q':null); bgWant=null; bgm(cur);} }
+  paintMute();
+}
+const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
+function paintMute(){ ['mute1','mute2'].forEach(i=>{const b=$(i); b.innerHTML=soundOn?ICON_ON:ICON_OFF; b.setAttribute('aria-label',soundOn?'소리 끄기':'소리 켜기')}) }
+['mute1','mute2'].forEach(i=>$(i).addEventListener('click',()=>setSound(!soundOn)));
+document.addEventListener('visibilitychange',()=>{ if(!ac) return; if(document.hidden) ac.suspend(); else if(soundOn) ac.resume(); });
+
+/* ---------- voice + line highlight ---------- */
+function stopVoice(){ voTimers.forEach(clearTimeout); voTimers=[]; if(voSrc){try{voSrc.onended=null;voSrc.stop()}catch(e){} voSrc=null} $('r-rx').classList.remove('playing'); setListen(false); duck(false); }
+function setListen(p){ $('r-listen').querySelector('span').textContent=p?'멈추기':'안교수의 처방 듣기'; }
+function playVoice(t){
+  if(voSrc){stopVoice();return}
+  ctx(); ac.resume();
+  setListen(true);
+  load('v_'+t.id,'/a/v/'+t.id+'.mp3').then(b=>{
+    const s=ac.createBufferSource(); s.buffer=b; s.connect(voGain); voSrc=s;
+    const lines=[...document.querySelectorAll('#r-rxt .rxl')]; lines.forEach(l=>l.classList.remove('lit'));
+    $('r-rx').classList.add('playing'); duck(true);
+    t.t.forEach((sec,i)=>voTimers.push(setTimeout(()=>lines[i]&&lines[i].classList.add('lit'),sec*1000)));
+    s.onended=()=>{ voSrc=null; voTimers.forEach(clearTimeout); voTimers=[]; lines.forEach(l=>l.classList.add('lit')); setTimeout(()=>$('r-rx').classList.remove('playing'),600); setListen(false); duck(false); };
+    s.start();
+  }).catch(()=>{ setListen(false); toast('소리를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'); });
+}
+
+/* ---------- flow ---------- */
+let qi=0, ans=[];
+function begin(on){
+  setSound(on);
+  if(on){ sfx('start'); ['tap','reveal'].forEach(k=>load('s_'+k,'/a/s/'+k+'.mp3').catch(()=>{})); }
+  qi=0; ans=[]; show('s-q'); renderQ(); bgm('q');
+  if(on) load('b_r','/a/bgm_r.mp3').catch(()=>{});
+}
+$('go-sound').addEventListener('click',()=>begin(true));
+$('go-quiet').addEventListener('click',()=>begin(false));
+$('f-go').addEventListener('click',()=>{ history.replaceState(null,'','/'); show('s-start'); });
+
+function renderQ(){
+  const q=Q[qi];
+  $('q-bar').style.width=((qi+1)*10)+'%'; $('q-n').textContent=(qi+1)+'/10'; $('q-no').textContent='질문 '+(qi+1);
+  $('q-text').textContent=q.q;
+  const o=$('q-opts'); o.classList.remove('lock');
+  const bs=o.querySelectorAll('.opt'); bs[0].textContent=q.a; bs[1].textContent=q.b; bs.forEach(b=>b.classList.remove('pick'));
+}
+$('q-opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b) return;
+  const o=$('q-opts'); if(o.classList.contains('lock')) return; o.classList.add('lock');
+  b.classList.add('pick'); sfx('tap'); ans[qi]=+b.dataset.v;
+  setTimeout(()=>{ qi++; if(qi<10){renderQ(); const w=document.querySelector('.qwrap'); w.style.animation='none'; w.offsetHeight; w.style.animation='fade .35s ease both';} else wait(); },230);
+});
+
+function judge(){
+  const cnt=[[0,0],[0,0],[0,0]];
+  Q.forEach((q,i)=>{ if(q.axis>=0) cnt[q.axis][ans[i]]++; });
+  const side=cnt.map(c=>c[1]>=2?1:0);
+  return {cnt, type:T[side[0]*4+side[1]*2+side[2]]};
+}
+function wait(){
+  const r=judge(); show('s-wait');
+  const d=$('s-wait').querySelector('.dots i'); d.style.animation='none'; d.offsetHeight; d.style.animation='';
+  if(ac) load('v_'+r.type.id,'/a/v/'+r.type.id+'.mp3').catch(()=>{});
+  new Image().src='/a/c/'+r.type.id+'.jpg';
+  setTimeout(()=>result(r),2000);
+}
+
+let cur=null;
+function result(r){
+  const t=r.type; cur=t;
+  $('r-emo').src='/a/e/'+t.id+'.webp'; $('r-emo').alt=t.emoji;
+  $('r-name').textContent=t.name;
+  $('r-line').textContent=glue(t.line);
+  const ax=$('r-axes'); ax.innerHTML='<h3>나의 고민 습관</h3>';
+  D.axes.forEach((n,i)=>{
+    const [a,b]=r.cnt[i], el=document.createElement('div'); el.className='ax';
+    el.innerHTML='<div class="t"><b></b><span>:</span><em></em></div><div class="tr"><i style="width:0"></i><u style="width:0"></u></div>';
+    el.querySelector('b').textContent=n[0]+' '+a; el.querySelector('em').textContent=n[1]+' '+b;
+    ax.appendChild(el);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.querySelector('i').style.width=(a/3*100)+'%'; el.querySelector('u').style.width=(b/3*100)+'%'; }));
+  });
+  const rx=$('r-rxt'); rx.innerHTML='';
+  (t.rx.match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim()).filter(Boolean).forEach(s=>{ const sp=document.createElement('span'); sp.className='rxl'; sp.textContent=glue(s); rx.appendChild(sp); });
+  $('r-rx').classList.remove('playing');
+  const m=T[t.match-1];
+  $('r-match').innerHTML='<img alt=""><div><b></b><span></span></div>';
+  $('r-match').querySelector('img').src='/a/e/'+m.id+'.webp';
+  $('r-match').querySelector('b').textContent=m.name;
+  $('r-match').querySelector('span').textContent=m.line;
+  $('r-10').textContent=ans[9]===0?Q[9].a:Q[9].b;
+  show('s-result'); bgm('r'); sfx('reveal');
+}
+$('r-listen').addEventListener('click',()=>cur&&playVoice(cur));
+$('a-again').addEventListener('click',()=>{ stopVoice(); qi=0; ans=[]; show('s-q'); renderQ(); bgm('q'); });
+
+/* ---------- sharing ---------- */
+function glue(s){ /* keep one-syllable words with the next word so lines never end on "한" or "딱" */
+  let o; do{ o=s; s=s.replace(/(^|[  ])([^  ])( )(?=[^ ])/,(m,p,c)=>p+c+' '); }while(s!==o); return s; }
+function josa(n){const c=n.charCodeAt(n.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'이래요':'래요'}
+$('a-send').addEventListener('click',async()=>{
+  if(!cur) return; const url=SITE+'/result/'+cur.id+'/';
+  const text='나는 '+cur.name+josa(cur.name)+'. 당신의 고민 유형은? 1분 테스트';
+  if(navigator.share&&!INAPP){ try{ await navigator.share({title:'나는 '+cur.name+josa(cur.name),text,url}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  copy(text+'\n'+url);
+});
+function copy(s){
+  const done=()=>toast('주소를 복사했어요. 친구에게 붙여 넣어 보내 주세요.');
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(s).then(done,()=>fallbackCopy(s,done)); } else fallbackCopy(s,done);
+}
+function fallbackCopy(s,done){ const t=document.createElement('textarea'); t.value=s; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); done();}catch(e){ toast(s); } t.remove(); }
+
+let cardFile=null;
+$('a-card').addEventListener('click',async()=>{
+  if(!cur) return; const src='/a/c/'+cur.id+'.jpg';
+  $('ov-img').src=src; $('ov-save').href=src; $('ov-save').setAttribute('download','안담소_고민유형_'+cur.id+'.jpg');
+  cardFile=null;
+  const canFiles=!INAPP&&navigator.canShare&&window.File;
+  $('ov-share').style.display='none'; $('ov-save').style.display=INAPP?'none':'';
+  $('ov-hint').textContent=INAPP?'사진을 길게 눌러 저장하세요':'사진을 길게 눌러 저장하거나 아래 버튼을 눌러요';
+  $('ov-row').style.gridTemplateColumns=INAPP?'1fr':'1fr 1fr';
+  $('ov').classList.add('on');
+  if(canFiles){ try{ const b=await (await fetch(src)).blob(); const f=new File([b],'안담소_고민유형_'+cur.id+'.jpg',{type:'image/jpeg'}); if(navigator.canShare({files:[f]})){ cardFile=f; $('ov-share').style.display=''; $('ov-save').style.display='none'; } }catch(e){} }
+});
+$('ov-share').addEventListener('click',async()=>{ if(!cardFile) return; try{ await navigator.share({files:[cardFile]}); }catch(e){} });
+$('ov-close').addEventListener('click',()=>$('ov').classList.remove('on'));
+$('ov').addEventListener('click',e=>{ if(e.target.id==='ov') $('ov').classList.remove('on'); });
+
+/* ---------- arriving from a friend's link ---------- */
+(function(){
+  const f=+new URLSearchParams(location.search).get('from');
+  if(f>=1&&f<=8){ const t=T[f-1]; $('f-chip').innerHTML='<img alt="">'+'<span></span>'; $('f-chip').querySelector('img').src='/a/e/'+t.id+'.webp'; $('f-chip').querySelector('span').textContent='친구는 '+t.name+josa(t.name); show('s-friend'); }
+  paintMute();
+})();
+</script>
+</body>
+</html>
