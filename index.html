@@ -40,7 +40,7 @@ a{color:inherit}
 /* start */
 #s-start,#s-friend{padding-bottom:0;overflow:hidden}
 .top{position:relative;z-index:2;text-align:center}
-.logo{height:30px;display:block;margin:0 auto 14px}
+.logo{height:45px;display:block;margin:0 auto 14px}
 h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);letter-spacing:-.02em;line-height:1.2}
 .sub{margin:8px 0 18px;font-size:16px;font-weight:600;color:var(--g)}
 .btns{display:grid;gap:10px;margin:0 auto;max-width:330px}
@@ -202,7 +202,7 @@ h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);lett
     <button class="btn fill" id="a-card">결과 카드 저장·공유</button>
     <button class="btn fill" id="a-send">친구에게 보내기</button>
     <a class="btn soft" id="a-post" href="https://forms.gle/mLhmjbWHHLAoBw3t8" target="_blank" rel="noopener">진짜 고민은 우체통에</a>
-    <a class="btn soft" id="a-sub" href="https://www.youtube.com/@%EC%95%88%EB%8B%B4%EC%86%8C?sub_confirmation=1" target="_blank" rel="noopener">안담소 구독하기</a>
+    <a class="btn soft" id="a-sub" href="https://www.youtube.com/channel/UCfPUK78vT7wcMNmh_GZfItA?sub_confirmation=1" target="_blank" rel="noopener">안담소 구독하기</a>
     <button class="btn line" id="a-again">다시 하기</button>
   </div>
   <div class="foot">
@@ -225,7 +225,7 @@ h1{margin:0;font-size:clamp(28px,8.4vw,36px);font-weight:800;color:var(--b);lett
 <div id="toast"></div>
 
 <script>
-const D={"site": "https://ahndamso.github.io", "host": "ahndamso.github.io", "axes": [["혼자", "같이"], ["생각", "몸"], ["버티기", "바꾸기"]], "questions": [{"q": "퇴근길, 오늘 진짜 최악이었다. 제일 먼저 하는 건?", "a": "이어폰 끼고 아무 말 안 하기", "b": "단톡방에 \"아 오늘 미쳤다\" 투척", "axis": 0}, {"q": "새벽 2시, 걱정 때문에 잠이 안 온다", "a": "천장 보며 시나리오 100개 돌리기", "b": "벌떡 일어나 냉장고 정리부터", "axis": 1}, {"q": "월급 빼고 다 싫은 회사, 나라면?", "a": "그래도 1년은 채운다", "b": "이직 사이트부터 연다", "axis": 2}, {"q": "고민이 생겼을 때 내 폰 메모장은?", "a": "아무도 못 보는 일기장", "b": "친구한테 보낼 장문 카톡 초안", "axis": 0}, {"q": "중요한 결정 앞에서 나는?", "a": "장단점 표부터 만든다", "b": "일단 해 보고 생각한다", "axis": 1}, {"q": "10년 다닌 단골 미용실, 이번에 머리가 망했다", "a": "그래도 다음에 또 간다", "b": "새 미용실을 검색한다", "axis": 2}, {"q": "친구가 \"요즘 괜찮아?\" 하고 물으면", "a": "\"응 괜찮지~\" 자동 응답", "b": "\"사실은…\" 하고 30분 통화", "axis": 0}, {"q": "머리가 복잡할 때 제일 효과 있는 건?", "a": "노트에 다 적어 보기", "b": "땀 흘리기(운동·청소)", "axis": 1}, {"q": "넘어졌다. 그다음 내 반응은?", "a": "버티면서 다시 일어날 타이밍을 본다", "b": "넘어진 김에 방향을 틀어 본다", "axis": 2}, {"q": "인생 레시피, 딱 하나만 고른다면?", "a": "🍜 라면처럼 빠르고 화끈하게", "b": "🍲 곰탕처럼 오래 푹 끓여서", "axis": -1}], "types": [{"id": 1, "axes": "혼자·생각·버티기", "emoji": "🌙", "ecode": "1f319", "name": "새벽 3시 천장 감상러", "line": "걱정을 혼자 밤새 굴리며 버틴다", "rx": "생각만으로는 답이 나오지 않습니다. 종이에 딱 세 줄만 적고 잠을 청해 보세요.", "match": 8, "bg": "#2E3A55", "fg": "#F4EDDD", "t": [3.92, 6.64]}, {"id": 2, "axes": "혼자·생각·바꾸기", "emoji": "📝", "ecode": "1f4dd", "name": "메모장 기획자", "line": "계획은 완벽한데 실행 버튼만 안 눌린다", "rx": "계획 열 개보다 실천 가능한 하나가 중요해요. 가장 실천하기 쉬운 것부터 도전해 보세요.", "match": 7, "bg": "#F1DE9E", "fg": "#3B2A1E", "t": [2.8, 6.4]}, {"id": 3, "axes": "혼자·몸·버티기", "emoji": "🪨", "ecode": "1faa8", "name": "묵언 수행 달인", "line": "힘들다는 말 없이 다 해내다 어느 날 방전", "rx": "버티는 것도 재능 맞습니다. 그래도 신뢰하는 딱 한 분께 이야기해 보세요.", "match": 6, "bg": "#7A8877", "fg": "#F8F3E7", "t": [3.04, 5.28]}, {"id": 4, "axes": "혼자·몸·바꾸기", "emoji": "🧳", "ecode": "1f9f3", "name": "조용히 짐 싸는 탈출러", "line": "아무 말 없이 어느 날 판을 바꿔 버린다", "rx": "결단력 최고! 떠나기 전에 한 번만 말해 봐요. 탈출은 지능순이라지만, 인사는 예의순이니까요.", "match": 5, "bg": "#C4704C", "fg": "#FFF6EA", "t": [3.36, 4.8, 7.04]}, {"id": 5, "axes": "같이·생각·버티기", "emoji": "📺", "ecode": "1f4fa", "name": "단톡방 고민 연재러", "line": "같은 고민을 시즌제로 연재 중. 친구들은 다음 화를 기다린다", "rx": "말로 풀리는 건 맞아요. 그래도 이번엔 고민의 원인을 직접 끊어 내 보세요.", "match": 4, "bg": "#4C6A8A", "fg": "#F7F2E6", "t": [3.44, 5.2]}, {"id": 6, "axes": "같이·생각·바꾸기", "emoji": "🪶", "ecode": "1fab6", "name": "훨훨 날아가는 팔랑귀", "line": "100명한테 묻고, 결정은 101번째 사람이 한다", "rx": "남의 의견은 참고만! 결정은 내가! 마지막 질문은 나 자신에게 던져 봐요.", "match": 3, "bg": "#EBCBC2", "fg": "#4A2E2B", "t": [3.44, 5.12, 6.64]}, {"id": 7, "axes": "같이·몸·버티기", "emoji": "🎭", "ecode": "1f3ad", "name": "슬랩스틱 코미디언", "line": "힘든 티 대신 웃음으로 버틴다. 주변은 아무도 모른다", "rx": "남들을 웃게 만드는 사람도 울 데가 필요해요. 안담소 우체통은 늘 열려 있습니다.", "match": 2, "bg": "#A3463E", "fg": "#FFF3E6", "t": [3.12, 6.56]}, {"id": 8, "axes": "같이·몸·바꾸기", "emoji": "🏃", "ecode": "1f3c3", "name": "일단 저지르는 직진러", "line": "말하고 바로 실행. 넘어져도 제일 빨리 일어난다", "rx": "넘어져도 일어나는 건 당신이 제일 잘해요. 그래도 가끔은 무릎 상태를 확인해 보세요.", "match": 1, "bg": "#39684F", "fg": "#F4EDDD", "t": [3.6, 6.8]}]};
+const D={"site": "https://ahndamso.github.io", "host": "ahndamso.github.io", "axes": [["혼자", "같이"], ["생각", "몸"], ["버티기", "바꾸기"]], "questions": [{"q": "퇴근길, 오늘 진짜 최악이었다. 제일 먼저 하는 건?", "a": "이어폰 끼고 아무 말 안 하기", "b": "단톡방에 \"아 오늘 미쳤다\" 투척", "axis": 0}, {"q": "새벽 2시, 걱정 때문에 잠이 안 온다", "a": "천장 보며 시나리오 100개 돌리기", "b": "벌떡 일어나 냉장고 정리부터", "axis": 1}, {"q": "월급 빼고 다 싫은 회사, 나라면?", "a": "그래도 1년은 채운다", "b": "이직 사이트부터 연다", "axis": 2}, {"q": "고민이 생겼을 때 내 폰 메모장은?", "a": "아무도 못 보는 일기장", "b": "친구한테 보낼 장문 카톡 초안", "axis": 0}, {"q": "중요한 결정 앞에서 나는?", "a": "장단점 표부터 만든다", "b": "일단 해 보고 생각한다", "axis": 1}, {"q": "10년 다닌 단골 미용실, 이번에 머리가 망했다", "a": "그래도 다음에 또 간다", "b": "새 미용실을 검색한다", "axis": 2}, {"q": "친구가 \"요즘 괜찮아?\" 하고 물으면", "a": "\"응 괜찮지~\" 자동 응답", "b": "\"사실은…\" 하고 30분 통화", "axis": 0}, {"q": "머리가 복잡할 때 제일 효과 있는 건?", "a": "노트에 다 적어 보기", "b": "땀 흘리기(운동·청소)", "axis": 1}, {"q": "넘어졌다. 그다음 내 반응은?", "a": "버티면서 다시 일어날 타이밍을 본다", "b": "넘어진 김에 방향을 틀어 본다", "axis": 2}, {"q": "인생 레시피, 딱 하나만 고른다면?", "a": "🍜 라면처럼 빠르고 화끈하게", "b": "🍲 곰탕처럼 오래 푹 끓여서", "axis": -1}], "types": [{"id": 1, "axes": "혼자·생각·버티기", "emoji": "🌙", "ecode": "1f319", "name": "새벽 3시 천장 감상러", "line": "걱정을 혼자 밤새 굴리며 버틴다", "rx": "생각만으로는 답이 나오지 않습니다. 종이에 딱 세 줄만 적고 잠을 청해 보세요.", "match": 8, "bg": "#4B3A9C", "fg": "#FFF6E6", "t": [3.92, 6.64]}, {"id": 2, "axes": "혼자·생각·바꾸기", "emoji": "📝", "ecode": "1f4dd", "name": "메모장 기획자", "line": "계획은 완벽한데 실행 버튼만 안 눌린다", "rx": "계획 열 개보다 실천 가능한 하나가 중요해요. 가장 실천하기 쉬운 것부터 도전해 보세요.", "match": 7, "bg": "#F6C138", "fg": "#3B2A1E", "t": [2.8, 6.4]}, {"id": 3, "axes": "혼자·몸·버티기", "emoji": "🪨", "ecode": "1faa8", "name": "묵언 수행 달인", "line": "힘들다는 말 없이 다 해내다 어느 날 방전", "rx": "버티는 것도 재능 맞습니다. 그래도 신뢰하는 딱 한 분께 이야기해 보세요.", "match": 6, "bg": "#0E7166", "fg": "#FFF6E6", "t": [3.04, 5.28]}, {"id": 4, "axes": "혼자·몸·바꾸기", "emoji": "🧳", "ecode": "1f9f3", "name": "조용히 짐 싸는 탈출러", "line": "아무 말 없이 어느 날 판을 바꿔 버린다", "rx": "결단력 최고! 떠나기 전에 한 번만 말해 봐요. 탈출은 지능순이라지만, 인사는 예의순이니까요.", "match": 5, "bg": "#F2782A", "fg": "#2E1A0E", "t": [3.36, 4.8, 7.04]}, {"id": 5, "axes": "같이·생각·버티기", "emoji": "📺", "ecode": "1f4fa", "name": "단톡방 고민 연재러", "line": "같은 고민을 시즌제로 연재 중. 친구들은 다음 화를 기다린다", "rx": "말로 풀리는 건 맞아요. 그래도 이번엔 고민의 원인을 직접 끊어 내 보세요.", "match": 4, "bg": "#2F5FD0", "fg": "#FFF6E6", "t": [3.44, 5.2]}, {"id": 6, "axes": "같이·생각·바꾸기", "emoji": "🪶", "ecode": "1fab6", "name": "훨훨 날아가는 팔랑귀", "line": "100명한테 묻고, 결정은 101번째 사람이 한다", "rx": "남의 의견은 참고만! 결정은 내가! 마지막 질문은 나 자신에게 던져 봐요.", "match": 3, "bg": "#FF8A95", "fg": "#4A1E24", "t": [3.44, 5.12, 6.64]}, {"id": 7, "axes": "같이·몸·버티기", "emoji": "🎭", "ecode": "1f3ad", "name": "슬랩스틱 코미디언", "line": "힘든 티 대신 웃음으로 버틴다. 주변은 아무도 모른다", "rx": "남들을 웃게 만드는 사람도 울 데가 필요해요. 안담소 우체통은 늘 열려 있습니다.", "match": 2, "bg": "#D3263B", "fg": "#FFF6E6", "t": [3.12, 6.56]}, {"id": 8, "axes": "같이·몸·바꾸기", "emoji": "🏃", "ecode": "1f3c3", "name": "일단 저지르는 직진러", "line": "말하고 바로 실행. 넘어져도 제일 빨리 일어난다", "rx": "넘어져도 일어나는 건 당신이 제일 잘해요. 그래도 가끔은 무릎 상태를 확인해 보세요.", "match": 1, "bg": "#23784A", "fg": "#FFF6E6", "t": [3.6, 6.8]}]};
 const $=id=>document.getElementById(id);
 const SITE=D.site, T=D.types, Q=D.questions;
 const UA=navigator.userAgent||'';
@@ -241,6 +241,8 @@ const buf={}, LOOP={q:156.9785,r:44.3269};
 let bgCur=null, bgWant=null, voSrc=null, voTimers=[];
 function ctx(){
   if(ac) return ac;
+  /* iPhone: keep playing when the side silent switch is on (the person chose sound) */
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
   const C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
   ac=new C(); master=ac.createGain(); master.connect(ac.destination);
   bgGain=ac.createGain(); bgGain.gain.value=.42; bgGain.connect(master);
@@ -254,7 +256,7 @@ function load(k,url){
 }
 function sfx(k){ if(!soundOn||!ac) return; load('s_'+k,'/a/s/'+k+'.mp3').then(b=>{const s=ac.createBufferSource();s.buffer=b;s.connect(sfxGain);s.start()}).catch(()=>{}); }
 function bgm(k){
-  if(!ac) return; if(bgWant===k&&bgCur) return; bgWant=k; stopBgm(.9);
+  if(!ac) return; if(bgWant===k&&bgCur) return; bgWant=k; stopBgm(1.6);
   if(!soundOn||!k) return;
   load('b_'+k,'/a/bgm_'+k+'.mp3').then(b=>{
     if(bgWant!==k||!soundOn) return;
@@ -262,12 +264,12 @@ function bgm(k){
     while(p<b.sampleRate*cap&&Math.abs(d[p])<2e-4) p++;
     const ls=p/b.sampleRate, s=ac.createBufferSource(), g=ac.createGain(), n=ac.currentTime;
     s.buffer=b; s.loop=true; s.loopStart=ls; s.loopEnd=Math.min(b.duration,ls+LOOP[k]);
-    g.gain.setValueAtTime(.0001,n); g.gain.exponentialRampToValueAtTime(1,n+1.6);
+    g.gain.setValueAtTime(0,n); g.gain.linearRampToValueAtTime(1,n+2);
     s.connect(g); g.connect(bgGain); s.start(n,ls); bgCur={s,g};
   }).catch(()=>{});
 }
 function stopBgm(f){ if(!bgCur) return; const {s,g}=bgCur; bgCur=null; const n=ac.currentTime;
-  try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),n);g.gain.exponentialRampToValueAtTime(.0001,n+f);s.stop(n+f+.05)}catch(e){} }
+  try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+f);s.stop(n+f+.05)}catch(e){} }
 function duck(on){ if(!bgGain) return; const n=ac.currentTime; bgGain.gain.cancelScheduledValues(n); bgGain.gain.setTargetAtTime(on?.1:.42,n,.18); }
 function setSound(on){
   soundOn=on; if(on){ctx(); ac&&ac.resume();}
@@ -350,7 +352,7 @@ function wait(){
   const r=judge(); show('s-wait');
   const d=$('s-wait').querySelector('.dots i'); d.style.animation='none'; d.offsetHeight; d.style.animation='';
   if(ac) load('v_'+r.type.id,'/a/v/'+r.type.id+'.mp3').catch(()=>{});
-  new Image().src='/a/c/'+r.type.id+'.jpg';
+  new Image().src='/a/c/'+r.type.id+'.jpg?v=3';
   setTimeout(()=>{ if(onScr('s-wait')) result(r); },2000);
 }
 
@@ -383,8 +385,16 @@ $('r-listen').addEventListener('click',()=>cur&&playVoice(cur));
 $('a-again').addEventListener('click',()=>{ stopVoice(); qi=0; ans=[]; show('s-q'); renderQ(); bgm('q'); guardOn(); });
 
 /* ---------- sharing ---------- */
-function glue(s){ /* keep one-syllable words with the next word so lines never end on "한" or "딱" */
-  let o; do{ o=s; s=s.replace(/(^|[  ])([^  ])( )(?=[^ ])/,(m,p,c)=>p+c+' '); }while(s!==o); return s; }
+function glue(s){ /* keep short words with their neighbour: "딱 한 분께", "나 자신에게", "일어나는 건" */
+  const NB=' ', BOUND=['건','걸','게','거','데','수','것','줄'], out=[], closed=[];
+  s.split(' ').forEach(w=>{
+    const L=out.length, pe=L&&/[.!?,]$/.test(out[L-1]);
+    if(L&&!pe&&BOUND.indexOf(w)>=0){ out[L-1]+=NB+w; closed[L-1]=true; return; }
+    if(L&&!pe&&!closed[L-1]&&out[L-1].split(NB).pop().length===1){ out[L-1]+=NB+w; return; }
+    out.push(w); closed.push(false);
+  });
+  return out.join(' ');
+}
 function josa(n){const c=n.charCodeAt(n.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'이래요':'래요'}
 $('a-send').addEventListener('click',async()=>{
   if(!cur) return; const url=SITE+'/result/'+cur.id+'/';
@@ -400,7 +410,7 @@ function fallbackCopy(s,done){ const t=document.createElement('textarea'); t.val
 
 let cardFile=null;
 $('a-card').addEventListener('click',async()=>{
-  if(!cur) return; const src='/a/c/'+cur.id+'.jpg';
+  if(!cur) return; const src='/a/c/'+cur.id+'.jpg?v=3';
   $('ov-img').src=src; $('ov-save').href=src; $('ov-save').setAttribute('download','안담소_고민유형_'+cur.id+'.jpg');
   cardFile=null;
   const canFiles=!INAPP&&navigator.canShare&&window.File;
